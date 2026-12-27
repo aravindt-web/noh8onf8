@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roll 19 — Selected Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --ink: #121417;
+      --muted: #5a616a;
+      --line: rgba(18, 20, 23, 0.12);
+      --terracotta: #d95d39;
+      --cobalt: #2554c7;
+      --lime: #c8e64c;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius: 22px;
+      --spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --ease-roll: cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(217, 93, 57, 0.11), transparent 42%),
+        radial-gradient(circle at 95% 18%, rgba(37, 84, 199, 0.09), transparent 44%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; background: rgba(18, 20, 23, 0.05); }
+
+    .wrap { width: min(1280px, 92vw); margin: 0 auto; }
+
+    /* Floating -> Docked Side Rail Nav */
+    .nav-wrap {
+      position: fixed;
+      top: 0.9rem;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 0 4vw;
+      pointer-events: none;
+      transition: all 0.55s var(--spring);
+    }
+
+    .nav-wrap.is-docked.dock-right {
+      top: 50%;
+      left: auto;
+      right: 1.1rem;
+      width: auto;
+      padding: 0;
+      transform: translateY(-50%);
+    }
+
+    .nav-wrap.is-docked.dock-left {
+      top: 50%;
+      right: auto;
+      left: 1.1rem;
+      width: auto;
+      padding: 0;
+      transform: translateY(-50%);
+    }
+
+    nav.pill-nav {
+      pointer-events: auto;
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 0.65rem 1rem 0.65rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 12px 34px rgba(18, 20, 23, 0.08);
+      transition:
+        padding 0.5s var(--spring),
+        border-radius 0.5s var(--spring),
+        box-shadow 0.4s ease,
+        background 0.3s ease;
+    }
+
+    .nav-wrap.is-docked nav.pill-nav {
+      width: auto;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.85rem 0.55rem;
+      gap: 0.75rem;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 46px rgba(18, 20, 23, 0.14);
+      border-color: rgba(18, 20, 23, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .nav-wrap.is-docked .brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
+      50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0.04); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-wrap.is-docked .nav-links {
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.32rem 0.52rem;
+      border-radius: 999px;
+      transition: transform 0.28s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(18, 20, 23, 0.06);
+    }
+
+    .nav-wrap.is-docked.dock-right .nav-links a:hover {
+      transform: translateX(-6px);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .nav-wrap.is-docked.dock-left .nav-links a:hover {
+      transform: translateX(6px);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-wrap.is-docked .nav-actions {
+      flex-direction: column;
+    }
+
+    .side-toggle {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s ease;
+    }
+
+    .nav-wrap.is-docked .side-toggle {
+      display: grid;
+      place-items: center;
+    }
+
+    .side-toggle:hover {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+      transform: scale(1.08);
+    }
+
+    .pill-cta {
+      background: var(--ink);
+      color: #fff;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.25s var(--spring), background 0.18s ease, padding 0.4s ease;
+    }
+
+    .nav-wrap.is-docked .pill-cta {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      padding: 0.75rem 0.42rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pill-cta:hover { background: var(--terracotta); }
+
+    /* Hero */
+    .hero {
+      padding: clamp(5.6rem, 9vw, 7.2rem) 0 1.8rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--lime);
+      color: var(--ink);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      will-change: transform;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      will-change: transform;
+    }
+
+    .hero h1 em { font-style: italic; color: var(--terracotta); }
+
+    .hero-copy {
+      margin: 1rem 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .connect-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: 0 14px 34px rgba(18, 20, 23, 0.05);
+    }
+
+    .connect-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .connect-email { font-weight: 700; font-size: 1rem; margin: 0.35rem 0 0.85rem; word-break: break-all; }
+    .connect-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Controls */
+    .deck-section { padding: 1rem 0 3rem; }
+
+    .deck-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .filters, .deck-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    /* Magnetic filter pill */
+    .filters {
+      position: relative;
+      padding: 0.2rem;
+      border-radius: 999px;
+    }
+
+    .filter-pill {
+      position: absolute;
+      top: 0.2rem;
+      left: 0.2rem;
+      height: calc(100% - 0.4rem);
+      width: 64px;
+      border-radius: 999px;
+      background: var(--ink);
+      pointer-events: none;
+      z-index: 0;
+      transition:
+        transform 0.52s var(--ease-roll),
+        width 0.52s var(--ease-roll),
+        opacity 0.25s ease;
+    }
+
+    .chip, .act-btn {
+      font-family: var(--sans);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.46rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-roll);
+    }
+
+    .filters .chip {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border-color: transparent;
+      transition: color 0.28s ease, transform 0.25s var(--ease-roll);
+    }
+
+    .chip:hover, .act-btn:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+    .filters .chip:hover { border-color: transparent; }
+    .filters .chip[aria-pressed="true"] { background: transparent; border-color: transparent; color: #fff; }
+    .act-btn { color: var(--ink); font-family: var(--mono); font-size: 0.74rem; }
+    .act-btn[aria-pressed="true"] { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+
+    /* Left-weighted main frame with right cascade */
+    .stage-card {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .deck-frame {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 18px;
+      transition: transform 0.65s var(--ease-roll);
+    }
+
+    .deck-frame.is-bouncing {
+      animation: deckSettle 0.68s var(--ease-roll);
+    }
+
+    @keyframes deckSettle {
+      0% { transform: translateX(0) scale(1); opacity: 1; }
+      30% { transform: translateX(12px) scale(0.992); opacity: 0.92; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 64vh, 650px);
+      background: transparent;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+      perspective: 1400px;
+    }
+
+    .deck-viewport:active { cursor: grabbing; }
+
+    .deck-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(760px, 68%);
+      aspect-ratio: 16 / 10;
+      max-height: 94%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 0;
+      box-shadow: 0 24px 60px rgba(18, 20, 23, 0.22);
+      transition:
+        transform 0.78s var(--ease-roll),
+        opacity 0.65s ease,
+        filter 0.6s ease,
+        box-shadow 0.55s ease;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      cursor: pointer;
+    }
+
+    .deck-card.is-clickable { pointer-events: auto; }
+    .deck-card.is-clickable:not(.is-active):hover { filter: brightness(0.96); }
+    .deck-card.is-active {
+      pointer-events: auto;
+      cursor: zoom-in;
+      z-index: 10;
+      box-shadow: 0 32px 78px rgba(18, 20, 23, 0.3);
+    }
+
+    /* Overlay text on the active image */
+    .card-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: clamp(2.4rem, 5vw, 4.2rem) clamp(1.15rem, 2.4vw, 1.8rem) clamp(0.95rem, 1.8vw, 1.35rem);
+      background: linear-gradient(
+        to top,
+        rgba(14, 16, 20, 0.82) 0%,
+        rgba(14, 16, 20, 0.44) 55%,
+        rgba(14, 16, 20, 0) 100%
+      );
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.45rem 1rem;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.42s var(--ease-roll), transform 0.52s var(--ease-roll);
+    }
+
+    .deck-card.is-active .card-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-overlay-title {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+      font-weight: 500;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-overlay-note {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-overlay.is-gliding .card-overlay-title,
+    .card-overlay.is-gliding .card-overlay-note {
+      animation: captionGlide 0.45s var(--ease-roll) both;
+    }
+
+    /* Film-sprocket reel timer bar */
+    .reel-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(18, 20, 23, 0.16);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .deck-card.is-active .reel-progress {
+      opacity: 1;
+    }
+
+    .reel-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--terracotta), #f28d52);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .reel-progress-fill.is-running {
+      animation: reelFill var(--reel-ms, 2800ms) linear forwards;
+    }
+
+    .reel-progress-fill.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes reelFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .deck-card.is-revealing img {
+      animation: shutterReveal 0.72s var(--ease-roll) both;
+    }
+
+    @keyframes shutterReveal {
+      from { clip-path: inset(0 6% 0 0 round 16px); transform: scale(1.025); }
+      to { clip-path: inset(0 0 0 0 round 16px); transform: scale(1); }
+    }
+
+    .scrub-row {
+      margin-top: clamp(2rem, 4.5vw, 3.6rem);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .scrub-row input[type="range"] {
+      --p: 0%;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      appearance: none;
+      background: linear-gradient(
+        to right,
+        var(--terracotta) 0%,
+        var(--terracotta) var(--p),
+        rgba(18, 20, 23, 0.14) var(--p),
+        rgba(18, 20, 23, 0.14) 100%
+      );
+      cursor: pointer;
+    }
+
+    .scrub-row input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(18, 20, 23, 0.25);
+      transition: transform 0.24s var(--spring), background 0.2s ease;
+    }
+
+    .scrub-row input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: var(--terracotta);
+    }
+
+    @keyframes captionGlide {
+      from { opacity: 0.2; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filmstrip */
+    .strip {
+      margin-top: 1.15rem;
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      overscroll-behavior: contain;
+      padding: 0.25rem 0.1rem 0.65rem;
+      scrollbar-width: thin;
+    }
+
+    .thumb-btn {
+      flex: 0 0 176px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.24s var(--ease-roll), opacity 0.25s ease, background 0.25s ease;
+      opacity: 0.68;
+    }
+
+    .thumb-btn img { width: 52px; height: 40px; flex-shrink: 0; border-radius: 8px; }
+    .thumb-btn:hover { transform: translateY(-2px); opacity: 1; }
+    .thumb-btn[aria-selected="true"] {
+      color: var(--ink);
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .thumb-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Proof Strip */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      padding: 1rem 0 3.6rem;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.7s var(--ease-roll);
+    }
+
+    .proof-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .proof-num { font-family: var(--mono); font-size: 0.74rem; color: var(--terracotta); font-weight: 500; }
+    .proof-card h2 { margin: 0.35rem 0 0.45rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    .proof-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox spring zoom & cross-fade */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      background: rgba(14, 16, 20, 0.95);
+      color: #fff;
+      padding: 1.25rem 4vw;
+      gap: 1rem;
+    }
+    .lb.open { display: grid; animation: lbFade 0.34s var(--ease-roll); }
+    @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--mono); font-size: 0.8rem; }
+    .lb-stage { display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .lb-stage img {
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      transition: opacity 0.28s var(--ease-roll), transform 0.48s var(--ease-roll);
+    }
+    .lb.open .lb-stage img {
+      animation: lbSpringZoom 0.52s var(--ease-roll) both;
+    }
+    .lb-stage img.is-swapping {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    @keyframes lbSpringZoom {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lb .act-btn { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+      .proof-card { opacity: 1; transform: none; }
+      .kicker, .hero h1 { transform: none !important; }
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .deck-card { width: 84%; }
+      .nav-wrap.is-docked.dock-right,
+      .nav-wrap.is-docked.dock-left {
+        top: 0.65rem;
+        left: 0;
+        right: 0;
+        width: auto;
+        padding: 0 4vw;
+        transform: none;
+      }
+      .nav-wrap.is-docked nav.pill-nav {
+        width: 100%;
+        flex-direction: row;
+        border-radius: 999px;
+        padding: 0.55rem 0.9rem;
+      }
+      .nav-wrap.is-docked .brand,
+      .nav-wrap.is-docked .pill-cta {
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 0.42rem 0.8rem;
+      }
+      .nav-wrap.is-docked .nav-actions { flex-direction: row; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap dock-right" id="nav-wrap">
+    <nav class="pill-nav" aria-label="Primary">
+      <a class="brand" href="#"><span class="status-dot" aria-hidden="true"></span>Roll 19</a>
+      <div class="nav-links">
+        <a href="#deck">Work</a>
+        <a href="#craft">Practice</a>
+        <a href="mailto:hello@example.com">Email</a>
+      </div>
+      <div class="nav-actions">
+        <button class="side-toggle" id="side-toggle" type="button" title="Switch side" aria-label="Switch header side">⇄</button>
+        <a class="pill-cta" href="mailto:hello@example.com">Get in touch</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kicker" id="hero-kicker">Portfolio · Systems &amp; Visual Work</div>
+        <h1 id="hero-title">Selected <em>work</em>, one frame at a time.</h1>
+        <p class="hero-copy">
+          Software engineering, consulting, and visual studies in one index. Click any card on the
+          right to pull it left, drag or scrub to move through the roll, and click the active frame
+          to inspect.
+        </p>
+      </div>
+
+      <aside class="connect-card">
+        <div class="connect-label">Direct line</div>
+        <div class="connect-email">hello@example.com</div>
+        <div class="connect-actions">
+          <button class="act-btn" id="copy-btn" type="button">Copy email</button>
+          <a class="chip" href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer">IG</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="deck-section" id="deck">
+      <div class="deck-toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter frames">
+          <span class="filter-pill" id="filter-pill" aria-hidden="true"></span>
+          <button class="chip" data-filter="all" aria-pressed="true">All (19)</button>
+          <button class="chip" data-filter="lifestyle" aria-pressed="false">Weather</button>
+          <button class="chip" data-filter="events" aria-pressed="false">Gathering</button>
+          <button class="chip" data-filter="portraits" aria-pressed="false">Faces</button>
+          <button class="chip" data-filter="architecture" aria-pressed="false">Horizon</button>
+          <button class="chip" data-filter="detours" aria-pressed="false">Detours</button>
+        </div>
+        <div class="deck-actions">
+          <button class="act-btn" id="play-btn" type="button" aria-pressed="true">Reel: Playing</button>
+          <button class="act-btn" id="speed-btn" type="button" aria-pressed="false">1× Speed</button>
+          <button class="act-btn" id="fan-btn" type="button" aria-pressed="false">Fan Deck</button>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="deck-frame" id="deck-frame">
+          <div class="deck-viewport" id="viewport" role="region" aria-label="Interactive animated portfolio deck"></div>
+        </div>
+
+        <div class="scrub-row">
+          <span id="scrub-label">01 / 19</span>
+          <input id="scrubber" type="range" min="0" max="18" value="0" aria-label="Scrub through frames" />
+        </div>
+      </div>
+
+      <div class="strip" id="strip" role="listbox" aria-label="Frame strip"></div>
+    </section>
+
+    <section class="proof-grid" id="craft">
+      <article class="proof-card" data-reveal>
+        <span class="proof-num">01 / SYSTEMS</span>
+        <h2>Reliable foundations</h2>
+        <p>Architecture, observability, and pragmatic delivery for teams shipping under real constraints.</p>
+      </article>
+      <article class="proof-card" data-reveal>
+        <span class="proof-num">02 / VISUALS</span>
+        <h2>Editorial discipline</h2>
+        <p>Pacing, framing, and restraint—treating interfaces and photographs with the same care.</p>
+      </article>
+      <article class="proof-card" data-reveal>
+        <span class="proof-num">03 / ENGAGEMENT</span>
+        <h2>Roles &amp; advisory</h2>
+        <p>Open to full-time engineering leadership, selective freelance builds, and creative commissions.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Roll 19 Archive</span>
+    <a href="mailto:hello@example.com">hello@example.com</a>
+  </footer>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full frame viewer">
+    <div class="lb-bar">
+      <span id="lb-count">01 / 19</span>
+      <button class="act-btn" id="lb-close" type="button">Close</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt="" /></div>
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <div class="deck-actions">
+        <button class="act-btn" id="lb-prev" type="button">Prev</button>
+        <button class="act-btn" id="lb-next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTOS = [
+      { src: "Images/12.jpg", title: "Ferry Crossing", chapter: "lifestyle", year: "2026", alt: "Ferry crossing muted water", note: "2026 · Weather study · Transit & motion" },
+      { src: "Images/16.jpg", title: "Outdoor Taiko", chapter: "events", year: "2026", alt: "Taiko drummer performing outdoors with raised sticks", note: "2026 · Gathering · Live documentation" },
+      { src: "Images/5.jpg", title: "Snowed Avenue", chapter: "lifestyle", year: "2025", alt: "Snow-covered street in overcast light", note: "2025 · Weather study · Low-contrast light" },
+      { src: "Images/15.jpg", title: "Cherry Blossom Pair", chapter: "portraits", year: "2026", alt: "Two people in traditional attire beneath cherry blossoms", note: "2026 · Faces · Seasonal portrait" },
+      { src: "Images/3.jpg", title: "Basin Steam", chapter: "lifestyle", year: "2025", alt: "Steam rising over basin", note: "2025 · Weather study · Surface texture" },
+      { src: "Images/17.jpg", title: "Stage Ensemble", chapter: "events", year: "2026", alt: "Taiko drummers performing on stage in front of red curtain", note: "2026 · Gathering · Stage framing" },
+      { src: "Images/6.jpg", title: "Shoreline Dusk", chapter: "lifestyle", year: "2025", alt: "Shoreline figures reflecting evening light", note: "2025 · Weather study · Evening reflection" },
+      { src: "Images/19.jpg", title: "Crowd in Silver", chapter: "portraits", year: "2026", alt: "Black-and-white crowd scene with child on shoulders", note: "2026 · Faces · Monochrome study" },
+      { src: "Images/4.jpg", title: "Sunset Poles", chapter: "architecture", year: "2025", alt: "Utility poles along sunset horizon", note: "2025 · Horizon · Infrastructure lines" },
+      { src: "Images/13.jpg", title: "Meadow Figures", chapter: "portraits", year: "2026", alt: "Figures in sunlit grass at dusk", note: "2026 · Faces · Late-day light" },
+      { src: "Images/10.jpg", title: "Ridge Haze", chapter: "architecture", year: "2025", alt: "Distant ridge and valley haze", note: "2025 · Horizon · Atmospheric depth" },
+      { src: "Images/7.jpg", title: "Tower & Blossoms", chapter: "events", year: "2026", alt: "Blossoms framing tower under blue sky", note: "2026 · Gathering · Foreground & scale" },
+      { src: "Images/14.jpg", title: "Dry Hills", chapter: "architecture", year: "2026", alt: "Dry hills and golden grass", note: "2026 · Horizon · Palette study" },
+      { src: "Images/8.jpg", title: "Sidewalk Exchange", chapter: "portraits", year: "2025", alt: "Outdoor portrait moment", note: "2025 · Faces · Candid frame" },
+      { src: "Images/11.jpg", title: "Giant Donut Waypoint", chapter: "detours", year: "2026", alt: "Roadside landmark under clear sky", note: "2026 · Detours · Vernacular marker" },
+      { src: "Images/1.jpg", title: "Post Watcher", chapter: "detours", year: "2026", alt: "Bird perched against clear sky", note: "2026 · Detours · Field observation" },
+      { src: "Images/9.jpg", title: "High Glider", chapter: "detours", year: "2025", alt: "Object aloft against blue sky", note: "2025 · Detours · Altitude study" },
+      { src: "Images/2.jpg", title: "Hardware Study", chapter: "detours", year: "2025", alt: "Warm-lit foreground detail", note: "2025 · Detours · Mechanical detail" },
+      { src: "Images/18.jpg", title: "Golden Brush", chapter: "portraits", year: "2026", alt: "Child walking through sunlit golden brush", note: "2026 · Faces · Warm grain" }
+    ];
+
+    const navWrap = document.getElementById("nav-wrap");
+    const sideToggle = document.getElementById("side-toggle");
+    const heroKicker = document.getElementById("hero-kicker");
+    const heroTitle = document.getElementById("hero-title");
+    const filtersWrap = document.getElementById("filters");
+    const filterPill = document.getElementById("filter-pill");
+    const deckFrame = document.getElementById("deck-frame");
+    const viewport = document.getElementById("viewport");
+    const strip = document.getElementById("strip");
+    const scrubber = document.getElementById("scrubber");
+    const scrubLabel = document.getElementById("scrub-label");
+    const playBtn = document.getElementById("play-btn");
+    const speedBtn = document.getElementById("speed-btn");
+    const fanBtn = document.getElementById("fan-btn");
+    const chips = [...filtersWrap.querySelectorAll(".chip[data-filter]")];
+    const lb = document.getElementById("lb");
+    const lbStage = document.getElementById("lb-stage");
+    const lbImg = document.getElementById("lb-img");
+    const lbCount = document.getElementById("lb-count");
+    const lbCap = document.getElementById("lb-cap");
+    const lbCloseBtn = document.getElementById("lb-close");
+    const lbPrevBtn = document.getElementById("lb-prev");
+    const lbNextBtn = document.getElementById("lb-next");
+
+    let items = PHOTOS;
+    let idx = 0;
+    let playing = true;
+    let hoverPaused = false;
+    let fast = false;
+    let fanned = false;
+    let timer = null;
+    let dragStartX = null;
+    let movedDuringDrag = false;
+    let tilt = { rx: 0, ry: 0 };
+    let lbSwapTimer = null;
+    let lastFocusedEl = null;
+
+    function syncScrollEffects() {
+      const y = window.scrollY;
+      navWrap.classList.toggle("is-docked", y > 80);
+
+      const t = Math.min(1, Math.max(0, y / 340));
+      heroKicker.style.transform = `translate3d(${(t * 18).toFixed(1)}px, 0, 0)`;
+      heroTitle.style.transform = `translate3d(${(-t * 22).toFixed(1)}px, 0, 0)`;
+    }
+    window.addEventListener("scroll", syncScrollEffects, { passive: true });
+    syncScrollEffects();
+
+    function syncFilterPill() {
+      const active = chips.find((b) => b.getAttribute("aria-pressed") === "true") || chips[0];
+      if (!active) return;
+      const wrapRect = filtersWrap.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
+      filterPill.style.width = `${rect.width}px`;
+      filterPill.style.transform = `translate3d(${rect.left - wrapRect.left - 3.2}px, 0, 0)`;
+    }
+    window.addEventListener("resize", syncFilterPill, { passive: true });
+
+    sideToggle.addEventListener("click", () => {
+      const isRight = navWrap.classList.contains("dock-right");
+      navWrap.classList.toggle("dock-right", !isRight);
+      navWrap.classList.toggle("dock-left", isRight);
+    });
+
+    function keepThumbVisible(el) {
+      if (!el) return;
+      const sr = strip.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (er.left < sr.left) strip.scrollLeft -= sr.left - er.left;
+      else if (er.right > sr.right) strip.scrollLeft += er.right - sr.right;
+    }
+
+    function syncScrubberFill() {
+      const max = Number(scrubber.max) || 1;
+      const pct = (idx / max) * 100;
+      scrubber.style.setProperty("--p", `${pct}%`);
+    }
+
+    function canAutoAdvance() {
+      return playing && !hoverPaused && items.length > 1 && !lb.classList.contains("open");
+    }
+
+    function syncReelBars() {
+      const ms = fast ? 1400 : 2800;
+      const active = canAutoAdvance();
+
+      [...viewport.children].forEach((card, i) => {
+        const fill = card.querySelector(".reel-progress-fill");
+        if (!fill) return;
+        fill.classList.remove("is-running", "is-paused");
+        fill.style.setProperty("--reel-ms", `${ms}ms`);
+        if (i === idx && active) {
+          void fill.offsetWidth;
+          fill.classList.add("is-running");
+        } else if (i === idx && (!playing || hoverPaused)) {
+          fill.classList.add("is-running", "is-paused");
+        }
+      });
+    }
+
+    function layoutCards() {
+      const cards = [...viewport.children];
+      const n = cards.length;
+      const maxAhead = fanned ? 4 : 3;
+      const heroShiftX = fanned ? -190 : -165;
+
+      cards.forEach((card, i) => {
+        const rel = (i - idx + n) % n;
+        const isActive = rel === 0;
+        const isVisible = rel <= maxAhead;
+
+        card.classList.toggle("is-active", isActive);
+        card.classList.toggle("is-clickable", isVisible);
+        card.style.transitionDelay = isVisible ? `${Math.min(rel, 4) * 38}ms` : "0ms";
+
+        if (!isVisible) {
+          card.style.opacity = "0";
+          card.style.transform = "translate3d(900px, -50%, 0) scale(0.65)";
+          card.style.zIndex = "0";
+          return;
+        }
+
+        const step = fanned ? 118 : 142;
+        const rot = isActive ? 0 : (fanned ? rel * 2.4 : rel * 1.1);
+        const scale = isActive
+          ? (fanned ? 0.98 : 1.02)
+          : Math.max(0.62, (fanned ? 0.78 : 0.82) - rel * 0.05);
+        const xOffset = isActive ? heroShiftX : heroShiftX + rel * step;
+        const yOffset = isActive ? -4 : (fanned ? rel * 8 : rel * 5);
+        const opacity = isActive ? 1 : Math.max(0.45, 0.92 - rel * 0.14);
+        const rx = isActive ? tilt.rx : 0;
+        const ry = isActive ? tilt.ry : 0;
+
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(40 - rel);
+        card.style.transform = `translate3d(calc(-50% + ${xOffset}px), calc(-50% + ${yOffset}px), 0) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${rot}deg) scale(${scale})`;
+        card.style.filter = isActive ? "none" : "brightness(0.84)";
+      });
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      syncReelBars();
+      if (!canAutoAdvance()) return;
+      timer = setInterval(() => select(idx + 1, false), fast ? 1400 : 2800);
+    }
+
+    function select(next, reset = true) {
+      if (!items.length) return;
+      idx = ((next % items.length) + items.length) % items.length;
+      tilt = { rx: 0, ry: 0 };
+      const p = items[idx];
+
+      scrubber.value = String(idx);
+      syncScrubberFill();
+      scrubLabel.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+      layoutCards();
+
+      const activeCard = viewport.children[idx];
+      if (activeCard) {
+        const overlay = activeCard.querySelector(".card-overlay");
+        if (overlay) {
+          overlay.querySelector(".card-overlay-title").textContent = p.title;
+          overlay.querySelector(".card-overlay-note").textContent = p.note;
+          overlay.classList.remove("is-gliding");
+          void overlay.offsetWidth;
+          overlay.classList.add("is-gliding");
+        }
+        activeCard.classList.remove("is-revealing");
+        void activeCard.offsetWidth;
+        activeCard.classList.add("is-revealing");
+      }
+
+      const thumbs = [...strip.children];
+      thumbs.forEach((t, i) => t.setAttribute("aria-selected", String(i === idx)));
+      keepThumbVisible(thumbs[idx]);
+      if (reset) startTimer();
+    }
+
+    function renderDeck() {
+      viewport.innerHTML = "";
+      strip.innerHTML = "";
+      strip.scrollLeft = 0;
+      scrubber.max = String(Math.max(0, items.length - 1));
+
+      items.forEach((p, i) => {
+        const card = document.createElement("div");
+        card.className = "deck-card";
+        card.innerHTML = `
+          <div class="reel-progress" aria-hidden="true"><div class="reel-progress-fill"></div></div>
+          <img src="${p.src}" alt="${p.alt}" loading="lazy" draggable="false" />
+          <div class="card-overlay">
+            <span class="card-overlay-title">${p.title}</span>
+            <span class="card-overlay-note">${p.note}</span>
+          </div>
+        `;
+        card.addEventListener("mousemove", (e) => {
+          if (i !== idx) return;
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          tilt = { rx: (-ny * 6).toFixed(2), ry: (nx * 7.5).toFixed(2) };
+          card.style.transitionDelay = "0ms";
+          card.style.transition = "transform 0.18s ease-out, box-shadow 0.25s ease";
+          layoutCards();
+        });
+        card.addEventListener("mouseleave", () => {
+          if (i !== idx) return;
+          tilt = { rx: 0, ry: 0 };
+          card.style.transition = "";
+          layoutCards();
+        });
+        card.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (movedDuringDrag) return;
+          if (i !== idx) select(i);
+          else openLb(card);
+        });
+        viewport.appendChild(card);
+
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "thumb-btn";
+        thumb.setAttribute("role", "option");
+        thumb.setAttribute("aria-selected", String(i === 0));
+        thumb.innerHTML = `
+          <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+          <span style="min-width:0;">
+            <span style="font-family:var(--mono);font-size:0.68rem;color:var(--terracotta);">${String(i + 1).padStart(2, "0")}</span>
+            <span class="thumb-name">${p.title}</span>
+          </span>
+        `;
+        thumb.addEventListener("click", () => select(i));
+        strip.appendChild(thumb);
+      });
+
+      select(0);
+    }
+
+    viewport.addEventListener("pointerenter", () => {
+      hoverPaused = true;
+      clearInterval(timer);
+      syncReelBars();
+    });
+    viewport.addEventListener("pointerleave", () => {
+      hoverPaused = false;
+      tilt = { rx: 0, ry: 0 };
+      layoutCards();
+      startTimer();
+    });
+
+    viewport.addEventListener("pointerdown", (e) => {
+      dragStartX = e.clientX;
+      movedDuringDrag = false;
+    });
+    viewport.addEventListener("pointermove", (e) => {
+      if (dragStartX !== null && Math.abs(e.clientX - dragStartX) > 10) {
+        movedDuringDrag = true;
+      }
+    });
+    viewport.addEventListener("pointerup", (e) => {
+      if (dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = null;
+      if (Math.abs(dx) > 45) select(idx + (dx < 0 ? 1 : -1));
+      setTimeout(() => { movedDuringDrag = false; }, 0);
+    });
+
+    scrubber.addEventListener("input", () => select(Number(scrubber.value)));
+
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        chips.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        syncFilterPill();
+        items = f === "all" ? PHOTOS : PHOTOS.filter((p) => p.chapter === f);
+        renderDeck();
+        deckFrame.classList.remove("is-bouncing");
+        void deckFrame.offsetWidth;
+        deckFrame.classList.add("is-bouncing");
+      });
+    });
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.setAttribute("aria-pressed", String(playing));
+      playBtn.textContent = playing ? "Reel: Playing" : "Reel: Paused";
+      startTimer();
+    });
+
+    speedBtn.addEventListener("click", () => {
+      fast = !fast;
+      speedBtn.setAttribute("aria-pressed", String(fast));
+      speedBtn.textContent = fast ? "2× Speed" : "1× Speed";
+      startTimer();
+    });
+
+    fanBtn.addEventListener("click", () => {
+      fanned = !fanned;
+      fanBtn.setAttribute("aria-pressed", String(fanned));
+      layoutCards();
+    });
+
+    function syncLbContent(p) {
+      lbImg.src = p.src;
+      lbImg.alt = p.alt;
+      lbCount.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+      lbCap.textContent = `${p.title} — ${p.note}`;
+    }
+
+    function openLb(originEl = null) {
+      lastFocusedEl = originEl || document.activeElement;
+      clearInterval(timer);
+      syncReelBars();
+      syncLbContent(items[idx]);
+      lb.classList.add("open");
+      requestAnimationFrame(() => lbCloseBtn.focus());
+    }
+
+    function stepLb(delta) {
+      clearTimeout(lbSwapTimer);
+      lbImg.classList.add("is-swapping");
+      lbSwapTimer = setTimeout(() => {
+        select(idx + delta, false);
+        syncLbContent(items[idx]);
+        lbImg.classList.remove("is-swapping");
+      }, 200);
+    }
+
+    function closeLb() {
+      clearTimeout(lbSwapTimer);
+      lbImg.classList.remove("is-swapping");
+      lb.classList.remove("open");
+      const fallback = viewport.children[idx] || viewport;
+      const target = lastFocusedEl && lastFocusedEl.isConnected ? lastFocusedEl : fallback;
+      lastFocusedEl = null;
+      if (target && typeof target.focus === "function") {
+        requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      }
+      startTimer();
+    }
+
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb || e.target === lbStage) closeLb();
+    });
+
+    lbCloseBtn.addEventListener("click", closeLb);
+    lbPrevBtn.addEventListener("click", () => stepLb(-1));
+    lbNextBtn.addEventListener("click", () => stepLb(1));
+
+    document.addEventListener("keydown", (e) => {
+      if (lb.classList.contains("open")) {
+        if (e.key === "Tab") {
+          const focusables = [lbCloseBtn, lbPrevBtn, lbNextBtn];
+          const current = focusables.indexOf(document.activeElement);
+          const next = e.shiftKey
+            ? (current <= 0 ? focusables.length - 1 : current - 1)
+            : (current < 0 || current >= focusables.length - 1 ? 0 : current + 1);
+          e.preventDefault();
+          focusables[next].focus();
+          return;
+        }
+        if (e.key === "ArrowLeft") stepLb(-1);
+        if (e.key === "ArrowRight") stepLb(1);
+        if (e.key === "Escape") closeLb();
+        return;
+      }
+      if (e.key === "ArrowLeft") select(idx - 1);
+      if (e.key === "ArrowRight") select(idx + 1);
+    });
+
+    const copyBtn = document.getElementById("copy-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("hello@example.com");
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy email"; }, 1600);
+      } catch {
+        copyBtn.textContent = "hello@example.com";
+      }
+    });
+
+    const revealCards = [...document.querySelectorAll("[data-reveal]")];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const order = Number(entry.target.dataset.revealIndex || 0);
+            entry.target.style.transitionDelay = `${order * 90}ms`;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealCards.forEach((el, index) => {
+      el.dataset.revealIndex = String(index);
+      observer.observe(el);
+    });
+
+    renderDeck();
+    requestAnimationFrame(syncFilterPill);
+  </script>
+</body>
+</html>
